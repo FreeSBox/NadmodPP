@@ -211,15 +211,6 @@ function NADMOD.OnPhysgunReload(weapon, ply)
 end
 hook.Add("OnPhysgunReload", "NADMOD.OnPhysgunReload", NADMOD.OnPhysgunReload)
 
--- Basically just PlayerCanTouchSafe, but world props are fine to gravgun
-function NADMOD.GravGunPickup(ply, ent)
-	if !IsValid(ent) or ent:IsPlayer() then return end
-	if NADMOD.Props[ent:EntIndex()] and NADMOD.Props[ent:EntIndex()].Name == "W" then return end
-	if !NADMOD.PlayerCanTouch(ply,ent) then return false end
-end
-hook.Add("GravGunPunt", "NADMOD.GravGunPunt", NADMOD.GravGunPickup)
-hook.Add("GravGunPickupAllowed", "NADMOD.GravGunPickupAllowed", NADMOD.GravGunPickup)
-
 NADMOD.PPWeirdTraces = {"wire_winch","wire_hydraulic","slider","hydraulic","winch","muscle"}
 function NADMOD.CanTool(ply, tr, mode)
 	local ent = tr.Entity
