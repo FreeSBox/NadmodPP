@@ -579,8 +579,8 @@ function metaent:CPPIGetOwner() return self.SPPOwner end
 function metaent:CPPISetOwner(ply) return NADMOD.PlayerMakePropOwner(ply, self) end
 function metaent:CPPICanTool(ply,mode) return NADMOD.CanTool(ply,{Entity=self},mode) != false end
 function metaent:CPPICanPhysgun(ply) return NADMOD.PlayerCanTouch(ply,self) == true end
-function metaent:CPPICanPickup(ply) return NADMOD.GravGunPickup(ply, self) != false end
-function metaent:CPPICanPunt(ply) return NADMOD.GravGunPickup(ply, self) != false end
+function metaent:CPPICanPickup(ply) return true end
+function metaent:CPPICanPunt(ply) return true end
 if E2Lib and E2Lib.replace_function then
 	E2Lib.replace_function("isOwner", function(ply, entity)
 		return NADMOD.PlayerCanTouch(ply,entity)

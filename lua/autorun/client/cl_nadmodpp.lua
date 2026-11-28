@@ -287,5 +287,5 @@ function metaply:CPPIGetFriends() return {} end
 function metaent:CPPIGetOwner() return NADMOD.GetPropOwner(self) end
 function metaent:CPPICanTool(ply,mode) return NADMOD.PlayerCanTouch(ply,self) end
 function metaent:CPPICanPhysgun(ply) return NADMOD.PlayerCanTouch(ply,self) end
-function metaent:CPPICanPickup(ply) return NADMOD.PlayerCanTouch(ply,self) end
-function metaent:CPPICanPunt(ply) return NADMOD.PlayerCanTouch(ply,self) end
+function metaent:CPPICanPickup(ply) return true end
+function metaent:CPPICanPunt(ply) return true end
