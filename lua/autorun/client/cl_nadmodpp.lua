@@ -119,7 +119,9 @@ net.Receive("nadmod_ppconfig",function(len)
 		CreateClientConVar("npp_"..k,val, false, false)
 		RunConsoleCommand("npp_"..k,val)
 	end
-	NADMOD.AdminPanel(NADMOD.AdminCPanel, true)
+	if IsValid(NADMOD.AdminCPanel) then
+		NADMOD.AdminPanel(NADMOD.AdminCPanel, true)
+	end
 end)
 
 concommand.Add("npp_apply",function(ply,cmd,args)
@@ -257,10 +259,10 @@ function NADMOD.ClientPanel(Panel)
 end
 
 function NADMOD.SpawnMenuOpen()
-	if NADMOD.AdminCPanel then
+	if IsValid(NADMOD.AdminCPanel) then
 		NADMOD.AdminPanel(NADMOD.AdminCPanel)
 	end
-	if NADMOD.ClientCPanel then
+	if IsValid(NADMOD.ClientCPanel) then
 		NADMOD.ClientPanel(NADMOD.ClientCPanel)
 	end
 end
